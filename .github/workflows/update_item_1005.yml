@@ -1,0 +1,23 @@
+name: update-item-1005
+on:
+  push:
+    paths:
+      - .github/workflows/update_item_1005.yml
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download resized icons and commit
+        run: |
+          set -e
+          curl -fsSL -o item_1005_200.png "https://aka.doubaocdn.com/s/OeYVxkjJRq"
+          curl -fsSL -o item_1005_512.png "https://aka.doubaocdn.com/s/mTEyLHNaze"
+          file item_1005_200.png item_1005_512.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add item_1005_200.png item_1005_512.png
+          git commit -m "Resize item 1005 icons to 0.76 to match other Steam items"
+          git push
